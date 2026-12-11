@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script type="module">
+    import "./ColorPicker/dist/ColorPicker.js"
+    
+  </script>
+  <script type="module">
+    import ts from "./lib/ts.j"
+
+    const tsxStr = await fetch('./ColorPicker/ColorPicker.ts').then(res => res.text())
+    const script = document.createElement('script')
+    script.type = "module"
+    
+    script.innerHTML = ts.transpileModule(tsxStr, {
+      compilerOptions: {
+        bundle: true,
+        jsx: ts.JsxEmit.Preserve, // TSX -> JSX
+        target: ts.ScriptTarget.ESNext,
+        removeComments: false, // <-- aquí sí los mantiene
+      }
+    }).outputText
+
+    document.head.append(script)
+  </script>
+</head>
+<body>
+  <div>
+    <color-picker id="colorP" type="HSLA" style="display: flex;"></color-picker>
+    <span id="text"></span>
+  </div>
+</body>
+</html>

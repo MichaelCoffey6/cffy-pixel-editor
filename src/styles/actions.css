@@ -1,0 +1,200 @@
+#actions:has(#actionScrollingBtn:checked) ~ #workspace {
+  pointer-events: auto;
+
+  #mainCanvas {
+    touch-action: auto;
+  }
+}
+
+#actions {
+  --bgGrad2: linear-gradient(to bottom, #666, #333 30%);
+  --bgGrad: linear-gradient(to bottom, #333, black 30%);
+  --bgGradInv: linear-gradient(to top, #333, black 30%);
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+  padding: 2px;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "leftOpts . topOpts"
+    ". . ."
+    "bottomOpts bottomOpts bottomOpts";
+}
+
+.drawOpt,
+.colorOpt,
+.fileOpt .icon,
+#bottomOpts > button,
+#topOpts > button {
+  background: var(--bgGrad);
+  color: blue;
+  width: var(--btnSize);
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  border: none;
+  
+  * {
+    pointer-events: none;
+  }
+}
+
+#topOpts {
+  pointer-events: auto;
+  grid-area: topOpts;
+  display: grid;
+  grid-template-columns: auto auto
+}
+
+button#undoBtn, button#redoBtn {
+  transform: rotateX(-180deg);
+  background: var(--bgGradInv);
+  color: #000000;
+
+  &[disabled] {
+    color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+#fileOpts {
+  display: flex;
+  flex-direction: column;
+  background-color: red;
+  height: min-content;
+}
+
+.fileOpt {
+  display: flex;
+  
+  * {
+    pointer-events: none;
+  }
+}
+
+.fileOpt .text {
+  align-content: center;
+  background: var(--bgGrad);
+  color: #fff;
+  padding-right: calc(var(--btnSize) / 2 - 0.5lh);
+}
+
+#leftOpts {
+  flex-grow: 0;
+  pointer-events: auto;
+  width: var(--btnSize);
+  height: var(--leftopts-height);
+  transition:
+    width 0.25s,
+    height 0.25s;
+  flex-direction: row;
+  grid-area: leftOpts;
+  display: flex;
+  overflow: hidden;
+  scroll-behavior: smooth;
+  
+  .drawOpt:has(input[type="radio"]:checked),
+  .drawOpt:has(#actionScrollingBtn:checked) {
+    background: var(--bgGrad2);
+  }
+}
+
+#bottomOpts {
+  position: relative;
+  pointer-events: auto;
+  grid-area: bottomOpts;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  max-width: 100%;
+}
+
+@keyframes shadow-grow-l {
+  from {
+    box-shadow: inset 10px 0px 10px -5px #0000;
+  }
+  to {
+    box-shadow: inset 10px 0px 10px -5px #000;
+  }
+}
+
+@keyframes shadow-grow-r {
+  from {
+    box-shadow: inset -10px 0px 10px -5px #000;
+  }
+  to {
+    box-shadow: inset -10px 0px 10px -5px #0000;
+  }
+}
+
+#colorOpts {
+  display: flex;
+  white-space: nowrap;
+  overflow-y: auto;
+  
+  .colorOpt {
+    padding: 10px;
+    display: inline-block;
+    margin-left: 1px;
+  }
+  
+  .colorOpt:has(input:checked) {
+    background: var(--bgGrad2);
+  }
+  
+  .colorOpt:nth-of-type(1) {
+    margin: 0;
+  }
+}
+
+.colorOpt div {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--color)), var(--bgGrid);
+  background-size: 17px;
+}
+
+#colorOptsShadowL,
+#colorOptsShadowR {
+  height: 40px;
+  width: 0px;
+  display: inline-block;
+  overflow: visible;
+  position: sticky;
+  pointer-events: none;
+}
+
+#colorOptsShadowL {
+  left: 0px;
+  
+  div {
+    animation: shadow-grow-l linear both;
+    animation-range: 0px 10px;
+    box-shadow: inset 10px 0px 10px -5px #0000;
+    animation-timeline: scroll(inline nearest);
+    height: 40px;
+    width: 40px;
+  }
+}
+
+#colorOptsShadowR {
+  right: 0px;
+  text-align: right;
+  display: grid;
+  justify-content: right;
+  
+  div {
+    animation: shadow-grow-r linear both;
+    animation-range: calc(var(--width) - 10px) var(--width);
+    box-shadow: inset -10px 0px 10px -5px #000;
+    animation-timeline: scroll(inline nearest);
+    height: 40px;
+    width: 40px;
+  }
+}

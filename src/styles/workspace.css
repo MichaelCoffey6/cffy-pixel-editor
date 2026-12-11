@@ -1,0 +1,33 @@
+#workspace {
+  width: 100%;
+  height: 100%;
+  background-color: grey;
+  background-size: 17px;
+  background-image: var(--bgGrid);
+  overflow: auto;
+  pointer-events: none;
+  direction: rtl;
+  text-align: center;
+  align-content: center;
+}
+
+#mainCanvasCont {
+  --barSize: calc(var(--btnSize) + 10px);
+  padding: 10px 10px calc(var(--barSize) - 2px) var(--barSize);
+  display: inline-block;
+  height: min-content;
+  width: min-content;
+}
+
+#mainCanvas {
+  --scale: 1.0;
+  --width: 300;
+  --height: 200;
+  width: calc(var(--width) * var(--scale) * 1px);
+  box-shadow: 0 0 0 1px black;
+  display: inline-block;
+  pointer-events: auto;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+
