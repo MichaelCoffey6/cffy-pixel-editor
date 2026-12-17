@@ -2,15 +2,21 @@
   "name": "cffy-pixel-editor",
   "version": "1.0.0",
   "description": "Pixel editor with cffy-static",
-  "main": "src/index.tsx",
+  "main": "src/index.mjs",
   "type": "module",
   "scripts": {
-    "test": "esbuild ./test.mjs --bundle --format=esm --outfile=./test.build.mjs"
+    "test": "esbuild ./test.mjs --bundle --format=esm --outfile=./test.build.mjs",
+    "build": "node ./index.mjs",
+    "clear": "rm -r ./dist/assets ./dist/index.html ./dist/index.css ./dist/script.js ./cffy-reactive.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "esbuild": "^0.28.2"
+    "cffy-static": "^1.0.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.0"
+  },
+  "allowScripts": {
+    "cffy-static@1.0.5": true,
+    "esbuild@0.28.2": true
   }
 }

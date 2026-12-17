@@ -189,9 +189,9 @@ export {
         tagsURL: import.meta.resolve('./CffyReactive/index.mjs'),
         esbuild,
         ts,
-        write: false,
         acorn,
-        acornJSX: acorn.acornJsx
+        acornJSX: acorn.acornJsx,
+        write: false,
       }).then((e = {}) => e.build('./src/index.tsx'))
   
       console.log(contents);
